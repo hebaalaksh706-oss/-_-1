@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصندوق الرقمي للأمن السيبراني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #e53935;
+            --light: #ffffff;
+            --dark: #212121;
+            --success: #4caf50;
+            --gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #757575;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.9;
+            text-decoration: underline;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .designer-info {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background-color: var(--gray);
+            border-radius: 8px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+        
+        .cyber-info {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #d9e7fd;
+        }
+        
+        .cyber-info h2 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #d9e7fd;
+            font-size: 1.8rem;
+        }
+        
+        .info-section {
+            margin-bottom: 1.8rem;
+        }
+        
+        .info-section h3 {
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-section h3 i {
+            margin-left: 10px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+            margin-top: 1.2rem;
+        }
+        
+        .tip-card {
+            background: var(--gray);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tip-card h4 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        
+        .tip-card i {
+            margin-left: 8px;
+            color: var(--primary);
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            height: 150px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gallery-item:nth-child(1) {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a73e8"/><text x="50" y="50" font-family="Arial" font-size="10" fill="white" text-anchor="middle" dominant-baseline="middle">حماية البيانات</text></svg>');
+            color: white;
+        }
+        
+        .gallery-item:nth-child(2) {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230d47a1"/><text x="50" y="50" font-family="Arial" font-size="10" fill="white" text-anchor="middle" dominant-baseline="middle">الأمن السيبراني</text></svg>');
+            color: white;
+        }
+        
+        .gallery-item:nth-child(3) {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a73e8"/><text x="50" y="50" font-family="Arial" font-size="10" fill="white" text-anchor="middle" dominant-baseline="middle">مكافحة الاختراق</text></svg>');
+            color: white;
+        }
+        
+        .gallery-item:nth-child(4) {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230d47a1"/><text x="50" y="50" font-family="Arial" font-size="10" fill="white" text-anchor="middle" dominant-baseline="middle">التشفير</text></svg>');
+            color: white;
+        }
+        
+        .interactive-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+        
+        .quiz-box, .inquiry-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #d9e7fd;
+            height: fit-content;
+        }
+        
+        .quiz-box h2, .inquiry-box h2 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #d9e7fd;
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+        }
+        
+        .quiz-box h2 i, .inquiry-box h2 i {
+            margin-left: 10px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-option {
+            padding: 10px;
+            background: var(--gray);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: #e3e3e3;
+        }
+        
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .quiz-option.incorrect {
+            background: #e53935;
+            color: white;
+        }
+        
+        .inquiry-form textarea {
+            width: 100%;
+            height: 140px;
+            padding: 15px;
+            border: 1px solid #d9e7fd;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            background: var(--gray);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .idea-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #d9e7fd;
+            height: fit-content;
+            margin-bottom: 2rem;
+        }
+        
+        .idea-box h2 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #d9e7fd;
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+        }
+        
+        .idea-box h2 i {
+            margin-left: 10px;
+        }
+        
+        .idea-form textarea {
+            width: 100%;
+            height: 140px;
+            padding: 15px;
+            border: 1px solid #d9e7fd;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            background: var(--gray);
+        }
+        
+        .saved-ideas {
+            margin-top: 1.8rem;
+        }
+        
+        .saved-ideas h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+        
+        .idea-item {
+            background: var(--gray);
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.2rem;
+            border-left: 4px solid var(--success);
+            position: relative;
+        }
+        
+        .idea-item p {
+            margin-bottom: 0.8rem;
+            padding-right: 30px;
+        }
+        
+        .idea-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .delete-btn {
+            color: var(--accent);
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            font-size: 1rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border: 1px solid #d9e7fd;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: var(--dark);
+            border-top: 1px solid #d9e7fd;
+            background: var(--gray);
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content, .interactive-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>الصندوق الرقمي للأمن السيبراني</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">معلومات</a></li>
+                    <li><a href="#">نصائح</a></li>
+                    <li><a href="#">استفسارات</a></li>
+                    <li><a href="#">اختبار</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hero">
+                <h1>حماية شاملة في العالم الرقمي</h1>
+                <p>موقع متخصص في التوعية بالأمن السيبراني ونصائح الحماية الرقمية مع صندوق أفكارك الأمنية</p>
+            </div>
+        </header>
+        
+        <div class="designer-info">
+            <h2>مصممة الموقع: هبه العكش</h2>
+            <p>هذا الموقع هو جزء من مبادرة لزيادة الوعي بالأمن السيبراني وتقديم معلومات قيمة حول حماية البيانات والتهديدات الإلكترونية.</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="cyber-info">
+                <h2>معلومات توعوية عن الأمن السيبراني</h2>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> ما هو الأمن السيبراني؟</h3>
+                    <p>الأمن السيبراني هو ممارسة حماية الأنظمة والشبكات والبرامج من الهجمات الرقمية. التي تهدف عادةً إلى الوصول إلى المعلومات الحساسة أو تغييرها أو إتلافها، أو ابتزاز المال من المستخدمين، أو مقاطعة العمليات التجارية.</p>
+                </div>
+                
+                <div class="image-gallery">
+                    <div class="gallery-item">حماية البيانات من الاختراق</div>
+                    <div class="gallery-item">أنظمة الأمن السيبراني المتقدمة</div>
+                    <div class="gallery-item">مكافحة البرمجيات الخبيثة</div>
+                    <div class="gallery-item">تقنيات التشفير الحديثة</div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-lightbulb"></i> نصائح أمنية مهمة</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><i class="fas fa-key"></i> كلمات المرور</h4>
+                            <p>استخدم كلمات مرور قوية وفريدة لكل حساب من حساباتك على الإنترنت.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-sync-alt"></i> التحديثات</h4>
+                            <p>حافظ على تحديث أنظمة التشغيل والتطبيقات بشكل منتظم.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-user-shield"></i> المصادقة الثنائية</h4>
+                            <p>فعّل المصادقة متعددة العوامل لحساباتك الهامة.</p>
+                        </div>
+                        <div class="tip-card">
+                            <h4><i class="fas fa-link"></i> الروابط المشبوهة</h4>
+                            <p>لا تنقر على الروابط المشبوهة في الرسائل الإلكترونية أو وسائل التواصل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> التهديدات الشائعة</h3>
+                    <ul>
+                        <li>برامج الفدية (Ransomware)</li>
+                        <li>التصيد الاحتيالي (Phishing)</li>
+                        <li>برامج التجسس (Spyware)</li>
+                        <li>هجمات الحرمان من الخدمة (DDoS)</li>
+                        <li>هندسة الاجتماعية (Social Engineering)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="idea-box">
+                <h2><i class="fas fa-lightbulb"></i> صندوق الأفكار الرقمي</h2>
+                <p>دوّن أفكارك ومقترحاتك حول الأمن السيبراني والحماية الرقمية:</p>
+                
+                <div class="idea-form">
+                    <textarea id="ideaInput" placeholder="اكتب فكرتك هنا..."></textarea>
+                    <button class="btn" onclick="saveIdea()"><i class="fas fa-save"></i> حفظ الفكرة</button>
+                </div>
+                
+                <div class="saved-ideas">
+                    <h3>أفكارك المحفوظة:</h3>
+                    <div id="ideasList">
+                        <!-- سيتم عرض الأفكار هنا -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="interactive-section">
+            <div class="quiz-box">
+                <h2><i class="fas fa-question-circle"></i> اختبر معلوماتك</h2>
+                
+                <div class="quiz-question">
+                    <h3>ما هو التصيد الاحتيالي (Phishing)؟</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, 'correct')">هجوم إلكتروني يستخدم الرسائل المخادعة لسرقة المعلومات الحساسة</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">برنامج يحمي الجهاز من الفيروسات</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">تقنية لتسريع الإنترنت</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">نوع من أنواع الشبكات اللاسلكية</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h3>ما هي أفضل طريقة لحماية حساباتك على الإنترنت؟</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">استخدام كلمة مرور واحدة لجميع الحسابات</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'correct')">استخدام كلمات مرور قوية وتفعيل المصادقة الثنائية</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">مشاركة كلمات المرور مع الأصدقاء المقربين</div>
+                        <div class="quiz-option" onclick="checkAnswer(this, 'incorrect')">حفظ كلمات المرور في ملف نصي على الجهاز</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="inquiry-box">
+                <h2><i class="fas fa-envelope"></i> صندوق الاستفسارات</h2>
+                <p>أرسل استفسارك وسيتم الرد عليك في أقرب وقت:</p>
+                
+                <div class="inquiry-form">
+                    <textarea id="inquiryInput" placeholder="اكتب استفسارك هنا..."></textarea>
+                    <button class="btn" onclick="submitInquiry()"><i class="fas fa-paper-plane"></i> إرسال الاستفسار</button>
+                </div>
+                
+                <div id="inquiryResponse" style="margin-top: 1rem; padding: 1rem; background: #e8f5e9; border-radius: 8px; display: none;">
+                    <h4><i class="fas fa-check-circle"></i> تم استلام استفسارك</h4>
+                    <p>شكراً لتواصلك معنا. سنقوم بالرد على استفسارك في أقرب وقت ممكن.</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 style="margin-bottom: 20px; color: var(--primary); text-align: center;">مواضيع أمنية مهمة</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>حماية البيانات</h3>
+                <p>تعلم كيفية حماية بياناتك الشخصية والملفات الهامة من الاختراق والوصول غير المصرح به.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📧</div>
+                <h3>البريد الإلكتروني الآمن</h3>
+                <p>كيفية التعرف على رسائل التصيد الاحتيالي وحماية حسابك الإلكتروني من الاختراق.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>الأمن المنزلي</h3>
+                <p>نصائح لأمن أجهزة المنزل الذكي وحماية شبكة Wi-Fi المنزلية من المتطفلين.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 الصندوق الرقمي للأمن السيبراني. جميع الحقوق محفوظة.</p>
+            <p>صمم لزيادة الوعي بالأمن السيبراني وتقديم نصائح عملية للحماية الرقمية</p>
+            <p>الإصدار 1.0 - 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // دالة لحفظ الفكرة في localStorage
+        function saveIdea() {
+            const ideaInput = document.getElementById('ideaInput');
+            const ideaText = ideaInput.value.trim();
+            
+            if (ideaText === '') {
+                alert('يرجى كتابة فكرة قبل الحفظ');
+                return;
+            }
+            
+            // الحصول على الأفكار الحالية من localStorage
+            let ideas = [];
+            const savedIdeas = localStorage.getItem('cyberIdeas');
+            if (savedIdeas) {
+                ideas = JSON.parse(savedIdeas);
+            }
+            
+            // إضافة الفكرة الجديدة مع التاريخ
+            const newIdea = {
+                text: ideaText,
+                date: new Date().toLocaleString('ar-SA')
+            };
+            
+            ideas.push(newIdea);
+            
+            // حفظ الأفكار في localStorage
+            localStorage.setItem('cyberIdeas', JSON.stringify(ideas));
+            
+            // تحديث عرض الأفكار
+            displayIdeas();
+            
+            // مسح حقل الإدخال
+            ideaInput.value = '';
+        }
+        
+        // دالة لعرض الأفكار المحفوظة
+        function displayIdeas() {
+            const ideasList = document.getElementById('ideasList');
+            ideasList.innerHTML = '';
+            
+            const savedIdeas = localStorage.getItem('cyberIdeas');
+            if (!savedIdeas) {
+                ideasList.innerHTML = '<p>لا توجد أفكار محفوظة بعد.</p>';
+                return;
+            }
+            
+            const ideas = JSON.parse(savedIdeas);
+            
+            if (ideas.length === 0) {
+                ideasList.innerHTML = '<p>لا توجد أفكار محفوظة بعد.</p>';
+                return;
+            }
+            
+            // عرض الأفكار من الأحدث إلى الأقدم
+            ideas.reverse().forEach((idea, index) => {
+                const ideaElement = document.createElement('div');
+                ideaElement.className = 'idea-item';
+                ideaElement.innerHTML = `
+                    <p>${idea.text}</p>
+                    <div class="idea-date">${idea.date}</div>
+                    <button class="delete-btn" onclick="deleteIdea(${ideas.length - 1 - index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                ideasList.appendChild(ideaElement);
+            });
+        }
+        
+        // دالة لحذف فكرة
+        function deleteIdea(index) {
+            const savedIdeas = localStorage.getItem('cyberIdeas');
+            if (!savedIdeas) return;
+            
+            let ideas = JSON.parse(savedIdeas);
+            
+            // حذف الفكرة من المصفوفة
+            ideas.splice(index, 1);
+            
+            // حفظ الأفكار المحدثة
+            localStorage.setItem('cyberIdeas', JSON.stringify(ideas));
+            
+            // تحديث العرض
+            displayIdeas();
+        }
+        
+        // دالة للتحقق من الإجابات في الاختبار
+        function checkAnswer(element, status) {
+            // إزالة أي تلوين سابق
+            const options = element.parentElement.querySelectorAll('.quiz-option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            // تطبيق التلوين على الإجابة المحددة
+            element.classList.add(status);
+        }
+        
+        // دالة لإرسال الاستفسار
+        function submitInquiry() {
+            const inquiryInput = document.getElementById('inquiryInput');
+            const inquiryText = inquiryInput.value.trim();
+            
+            if (inquiryText === '') {
+                alert('يرجى كتابة استفسار قبل الإرسال');
+                return;
+            }
+            
+            // عرض رسالة التأكيد
+            document.getElementById('inquiryResponse').style.display = 'block';
+            
+            // مسح حقل الإدخال
+            inquiryInput.value = '';
+            
+            // إخفاء رسالة التأكيد بعد 5 ثوان
+            setTimeout(() => {
+                document.getElementById('inquiryResponse').style.display = 'none';
+            }, 5000);
+        }
+        
+        // عرض الأفكار عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', displayIdeas);
+    </script>
+</body>
+</html>
